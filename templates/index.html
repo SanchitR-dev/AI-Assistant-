@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rimu — Multilingual AI Partner</title>
+  <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div id="rimu-button" title="Chat with Rimu">
+      <div id="rimu-icon">🤖</div>
+    </div>
+
+  <div id="rimu-chat" hidden inert>
+      <div class="chat-header">
+        <div class="title">
+          <img id="rimu-avatar" src="/rimu.jpeg" alt="Rimu" />
+          <span>Rimu</span>
+          <span id="listening-indicator" class="listening hidden" title="Listening for wake word">
+            <span class="pulse-dot"></span>
+            Listening
+          </span>
+        </div>
+        <div class="modes">
+          <span id="exam-badge" class="badge hidden" title="Exam mode active">Exam: <span id="exam-progress">0/0</span></span>
+          <span id="math-badge" class="badge hidden" title="Math result">Math</span>
+          <div id="exam-controls" class="hidden">
+            <select id="exam-topic" title="Exam topic">
+              <option value="business">Business</option>
+              <option value="python">Python</option>
+              <option value="data structures">Data Structures</option>
+              <option value="marketing">Marketing</option>
+              <option value="finance">Finance</option>
+              <option value="networking">Networking</option>
+              <option value="operating systems">Operating Systems</option>
+              <option value="geography">Geography</option>
+              <option value="history">History</option>
+              <option value="machine learning">Machine Learning</option>
+              <option value="statistics">Statistics</option>
+              <option value="algorithms">Algorithms</option>
+              <option value="databases">Databases</option>
+              <option value="cloud computing">Cloud Computing</option>
+              <option value="cybersecurity">Cybersecurity</option>
+              <option value="project management">Project Management</option>
+              <option value="economics">Economics</option>
+            </select>
+            <button id="start-exam-btn" class="secondary">Start</button>
+            <button id="stop-exam-btn" class="secondary" title="Stop exam">Stop</button>
+          </div>
+          <select id="mode-select">
+            <option value="daily">Daily Chat</option>
+            <option value="exam">Exam Mode</option>
+            <option value="interview">Interview Mode</option>
+          </select>
+          <button id="close-btn">✕</button>
+        </div>
+      </div>
+      <div id="chat-body"></div>
+      <div class="chat-input">
+        <div class="input-left">
+          <textarea id="message-input" placeholder="Type a message..."></textarea>
+          <div class="tiny-tips">
+            <span>Say wake word to start: <code id="wake-word-tip">Hey Rimu</code></span>
+            <span>Say auto-send trigger at end: <code id="auto-send-tip">send it</code></span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="stt-btn" title="Speak">🎤</button>
+          <button id="tts-toggle" title="Toggle voice">🔊</button>
+          <button id="send-btn">Send</button>
+        </div>
+      </div>
+      <div id="loading" class="hidden">Rimu is thinking...</div>
+      <div class="footer-settings" id="footer-settings">
+        <label>Wake word: <input id="wake-word" type="text" value="hey rimu" /></label>
+        <label>Auto-send keyword: <input id="auto-send" type="text" value="send it" /></label>
+        <label>Avatar emoji: <input id="avatar-emoji" type="text" value="🌀" maxlength="4" /></label>
+  <label><input id="auto-start-listening" type="checkbox" /> Auto-start listening</label>
+      </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+Flask>=2.0
+python-dotenv
+openai
+langdetect
+requests
+language-tool-python
+PyQt6
+sympy>=1.10

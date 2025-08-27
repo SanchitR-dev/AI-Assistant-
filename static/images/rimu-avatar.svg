@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rimu avatar">
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e6bff"/>
+      <stop offset="100%" stop-color="#5aa7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" ry="24" fill="#0f172a"/>
+  <!-- Hair -->
+  <path d="M24,56 C24,28 52,20 64,20 C76,20 104,28 104,56 C104,80 94,92 64,92 C34,92 24,80 24,56 Z" fill="url(#hair)"/>
+  <!-- Face -->
+  <circle cx="64" cy="68" r="24" fill="#ffe6cf"/>
+  <!-- Bangs -->
+  <path d="M40,48 C46,40 62,38 72,40 C84,42 94,52 94,58 C88,56 78,52 68,54 C56,56 46,62 40,64 C38,58 38,52 40,48 Z" fill="url(#hair)"/>
+  <!-- Eyes -->
+  <ellipse cx="54" cy="68" rx="4" ry="5" fill="#1f2937"/>
+  <ellipse cx="74" cy="68" rx="4" ry="5" fill="#1f2937"/>
+  <!-- Mouth -->
+  <path d="M54,80 C58,84 70,84 74,80" stroke="#e11d48" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

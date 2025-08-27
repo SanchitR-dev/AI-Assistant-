@@ -1,0 +1,77 @@
+:root{
+  --rimu-accent: #6C63FF;
+  --rimu-bg: #fff;
+  --rimu-text: #222;
+}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;background:#f6f7fb}
+
+#rimu-button{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:24px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--rimu-accent),#8b85ff);box-shadow:0 6px 18px rgba(108,99,255,0.32);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:99999}
+#rimu-button #rimu-icon{font-size:28px}
+
+#rimu-chat{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;width:560px;max-height:82vh;background:var(--rimu-bg);border-radius:18px;box-shadow:0 18px 56px rgba(16,24,40,0.18);overflow:hidden;display:flex;flex-direction:column;z-index:9999;backdrop-filter:saturate(1.1)}
+.hidden{display:none}
+/* Prefer native hidden attribute for accessibility and focus handling */
+[hidden]{display:none !important}
+.chat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #eee;gap:8px}
+.chat-header .title{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--rimu-accent);font-size:18px;min-width:0}
+.chat-header .title #rimu-avatar{width:40px;height:40px;border-radius:12px;display:block;object-fit:cover}
+.chat-header .title .listening{display:inline-flex;gap:6px;align-items:center;background:#e6fff3;color:#03624e;border:1px solid #aaf0d3;padding:2px 8px;border-radius:999px;font-size:12px}
+.chat-header .title .listening.hidden{display:none}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(16,185,129,.7)}70%{transform:scale(1);box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{transform:scale(.9);box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.chat-header .modes{display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap;min-width:0}
+.badge{background:#eef6ff;color:#084298;border:1px solid #b6daff;padding:2px 6px;border-radius:999px;font-size:12px}
+.secondary{background:#fff;border:1px solid #ddd;color:#333;padding:6px 8px;border-radius:6px;cursor:pointer}
+.chat-header #exam-controls{display:flex;gap:6px;align-items:center}
+.chat-header select{padding:6px;border-radius:6px;border:1px solid #ddd}
+.chat-body{padding:14px;flex:1;overflow:auto}
+#chat-body{padding:14px;flex:1;overflow:auto}
+.chat-input{display:flex;padding:12px;border-top:1px solid #fafafa;gap:12px;align-items:stretch;flex-wrap:wrap}
+.chat-input .input-left{display:flex;flex-direction:column;gap:6px;flex:1}
+.chat-input textarea{flex:1}
+#message-input{flex:1;min-height:56px;max-height:160px;padding:10px 12px;border-radius:10px;border:1px solid #e6e6e6;font-size:14px}
+#send-btn{background:var(--rimu-accent);color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.controls{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.controls button{background:#fff;border:1px solid #eee;padding:8px;border-radius:10px;cursor:pointer}
+.controls button.disabled,#send-btn.disabled{opacity:.6;cursor:not-allowed}
+.tiny-tips{display:flex;gap:12px;color:#667085;font-size:12px}
+.tiny-tips code{background:#f2f4f7;border:1px solid #e5e7eb;border-radius:6px;padding:1px 6px;color:#344054}
+
+#loading{padding:8px 12px;background:#fff8e6;border-top:1px solid #ffecd1;color:#7a5a00;font-weight:600;text-align:center}
+
+.footer-settings{display:flex;gap:12px;align-items:center;padding:10px 12px;border-top:1px dashed #eee;background:#fafafa;flex-wrap:wrap}
+.footer-settings label{display:flex;gap:6px;align-items:center;font-size:12px;color:#475467}
+.footer-settings input{padding:4px 6px;border:1px solid #e4e7ec;border-radius:6px;font-size:12px;min-width:120px}
+
+.msg{display:flex;margin-bottom:10px}
+.msg .bubble{max-width:78%;padding:8px 10px;border-radius:10px;overflow-wrap:anywhere;word-break:break-word}
+.msg .bubble.with-emoji{display:flex;gap:8px;align-items:flex-start}
+.msg .bubble .assistant-emoji{font-size:18px;line-height:1.2}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:#e6f3ff;color:#023047;border-bottom-right-radius:2px}
+.msg.rimu{justify-content:flex-start}
+.msg.rimu .bubble{background:#f1f5ff;color:#0b1a4a;border-bottom-left-radius:2px}
+.msg .meta{font-size:11px;color:#777;margin-top:6px}
+
+.corrections{font-size:12px;color:#444;background:#fff8e6;border-left:3px solid #ffd166;padding:8px;border-radius:6px;margin-top:6px}
+
+@media (max-width:520px){
+  #rimu-button{width:56px;height:56px;bottom:20px}
+  #rimu-chat{right:12px;left:12px;transform:none;width:auto;bottom:92px;max-height:80vh;border-radius:14px}
+  .chat-header .title #rimu-avatar{width:32px;height:32px}
+  .chat-header .title{font-size:16px}
+  .chat-header .title .listening{font-size:11px;padding:2px 6px}
+  .chat-header .modes{gap:6px}
+  #message-input{min-height:48px}
+  .tiny-tips{flex-direction:column;gap:6px}
+  .footer-settings label{width:100%}
+  .footer-settings input{flex:1}
+  .msg .bubble{max-width:90%}
+}
+
+/* Respect safe areas on mobile devices (iOS notch, etc.) */
+@supports (padding: max(0px)){
+  #rimu-button{padding-bottom:max(0px, env(safe-area-inset-bottom))}
+  #rimu-chat{margin-bottom:max(0px, env(safe-area-inset-bottom))}
+}

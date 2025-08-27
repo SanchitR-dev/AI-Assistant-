@@ -1,41 +1,53 @@
-# Rimu — Multilingual AI Assistant (Flask)
+# Rimu — Multilingual AI Partner (Flask)
 
-This is a small Flask web app implementing "Rimu", a multilingual AI assistant with three modes: Exam, Interview and Daily Chat. The UI includes a floating circular AI hover button that opens a chatbox.
+Rimu is a local-first, multilingual AI partner with hands-free voice, opt-in exam/interview modes, and a built-in math solver up to 12th grade.
 
-Features
-- Automatic language detection and replies in same language
-- Grammar/spelling corrections with friendly explanations
-- Three modes: Exam, Interview, Daily Chat
-- Modular files: `app.py`, `templates/index.html`, `static/style.css`, `static/script.js`
+![Rimu demo](static/images/demo.gif)
+
+Highlights
+- Hands-free voice: wake word + auto-send, continuous listening, chime, TTS
+- Mixed-language replies: English, Hindi/Marathi (Devanagari), Japanese
+- Modes: Daily, Exam (explicit opt-in with scoring), Interview
+- Math: Deterministic solver (SymPy when available; safe arithmetic fallback)
+- UI: Mobile responsive; listening indicator, assistant emoji; custom logo route
+- Backend: Flask + Ollama (OpenAI optional fallback)
 
 Setup
-1. Create a Python virtual environment and activate it.
+1) Create and activate a venv, then install deps:
 
-   On Windows PowerShell:
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-   ```powershell
-   python -m venv .venv; .\.venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
+2) (Optional) Create `.env`:
 
-2. (Optional) Create a `.env` file in the project root with your OpenAI API key:
+```text
+OPENAI_API_KEY=sk-...
+OLLAMA_URL=http://localhost:11434
+FLASK_SECRET=some-secret
+```
 
-   ```text
-   OPENAI_API_KEY=sk-...your key...
-   FLASK_SECRET=some-secret
-   ```
+3) Run:
 
-3. Run the app:
+```powershell
+python app.py
+```
 
-   ```powershell
-   python app.py
-   ```
+Open http://127.0.0.1:5000 and click the floating button.
+
+Desktop companion (optional)
+- File: `desktop_assistant.py` (PyQt6). Talks to the same `/chat` backend.
 
 Notes
-- If `OPENAI_API_KEY` is not provided the backend returns a simple placeholder response. Provide a key to enable full assistant behavior.
-- The language detection uses `langdetect` if available, else a small script based fallback for Devanagari and Japanese scripts.
+- Exam UI and scoring appear only when Mode = Exam.
+- Rimu is not an anime/character persona; avoids greeting spam and self-intro.
+- If SymPy is installed, advanced math (algebra, trig, derivatives, integrals, limits) is supported; otherwise arithmetic works.
 
-Next steps / improvements
-- Improve frontend styling and message threading.
-- Add persistent user sessions, authentication and conversation history storage.
-- Add unit tests for backend endpoints.
+LinkedIn blurb
+
+Built a multilingual AI partner, Rimu — hands-free voice (wake word + auto-send), mixed-language replies, opt-in exam/interview modes, and a math solver up to 12th grade with steps. Local Flask + Ollama (OpenAI optional). Mobile-ready UI with listening indicator and chime.
+
+Repo: https://github.com/SanchitR-dev/AI-Assistant-
+
+#AI #Ollama #Flask #WebSpeechAPI #VoiceAI #SymPy #OpenSource #EdTech
